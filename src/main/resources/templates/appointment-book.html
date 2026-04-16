@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Appointment Booking</h2>
+
+        <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/appointments/book}" method="get" style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+            <h4>Search Doctor</h4>
+            <select name="searchType" style="margin-bottom: 5px;">
+                <option value="searchByNameStrategy" th:selected="${searchType == 'searchByNameStrategy'}">Search By Name</option>
+                <option value="searchBySpecializationStrategy" th:selected="${searchType == 'searchBySpecializationStrategy'}">Search By Specialization</option>
+            </select>
+            <input type="text" name="search" placeholder="Enter keyword..." th:value="${searchQuery}" style="margin-bottom: 5px;">
+            <button type="submit">Filter Doctors</button>
+            <a th:href="@{/appointments/book}" class="btn" style="text-decoration: none; padding: 10px; display: inline-block;">Clear</a>
+        </form>
+
+        <form th:action="@{/appointments/book}" th:object="${appointmentRequest}" method="post">
+            <label>Booked For (Patient)</label>
+            <input type="text" th:value="${patient.id + ' - ' + patient.name}" readonly>
+            <input type="hidden" th:field="*{patientId}">
+
+            <label>Doctor</label>
+            <select th:field="*{doctorId}" required>
+                <option value="">Select Doctor</option>
+                <option th:each="doctor : ${doctors}" th:value="${doctor.id}"
+                        th:text="${doctor.id + ' - ' + doctor.name + ' (' + doctor.specialization + ')'}"></option>
+            </select>
+
+            <label>Appointment Type</label>
+            <select th:field="*{appointmentType}" required>
+                <option value="">Select Type</option>
+                <option th:each="type : ${appointmentTypes}" th:value="${type}" th:text="${type}"></option>
+            </select>
+
+            <label>Appointment Date</label>
+            <input type="date" th:field="*{appointmentDate}" required>
+
+            <label>Appointment Time</label>
+            <input type="text" th:field="*{appointmentTime}" placeholder="10:00 AM" required>
+
+            <label>Symptoms (optional)</label>
+            <textarea th:field="*{symptoms}"></textarea>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/appointments/list}">View My Appointments</a>
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

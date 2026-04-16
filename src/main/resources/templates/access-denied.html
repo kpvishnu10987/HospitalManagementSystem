@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Access Denied</h2>
+        <p th:if="${message}" th:text="${message}">You do not have permission to access this page.</p>
+        <p th:unless="${message}">You do not have permission to access this page.</p>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+            <a class="btn" th:href="@{/login}">Go to Login</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

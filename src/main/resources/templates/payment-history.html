@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Payment History</h2>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Payment ID</th>
+                <th>Bill ID</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="payment : ${payments}">
+                <td th:text="${payment.id}"></td>
+                <td th:text="${payment.bill.id}"></td>
+                <td th:text="${payment.amountPaid}"></td>
+                <td th:text="${payment.paymentMethod}"></td>
+                <td th:text="${payment.status}"></td>
+                <td th:text="${payment.paymentDate}"></td>
+                <td>
+                    <a class="btn" th:if="${payment.status.name() == 'SUCCESS'}" th:href="@{'/billing/receipt/' + ${payment.id}}" style="padding: 5px 10px; font-size: 0.9em;">Download</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/billing/pay}">Back to Payment Form</a>
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2 th:text="${listTitle}">Appointments</h2>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="appointment : ${appointments}">
+                <td th:text="${appointment.id}"></td>
+                <td th:text="${appointment.patient.name}"></td>
+                <td th:text="${appointment.doctor.name}"></td>
+                <td th:text="${appointment.appointmentType}"></td>
+                <td th:text="${appointment.appointmentDate}"></td>
+                <td th:text="${appointment.appointmentTime}"></td>
+                <td th:text="${appointment.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a class="btn" th:if="${role == 'PATIENT'}" th:href="@{/appointments/book}">Back to Booking</a>
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

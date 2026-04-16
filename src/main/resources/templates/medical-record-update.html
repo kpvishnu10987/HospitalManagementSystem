@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Record Update</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Update Medical Record</h2>
+
+        <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/medical-records/update}" th:object="${medicalRecordRequest}" method="post">
+            <label>Appointment</label>
+            <select th:field="*{appointmentId}" required>
+                <option value="">Select Appointment</option>
+                <option th:each="appointment : ${appointments}" th:value="${appointment.id}"
+                        th:text="${appointment.id + ' - ' + appointment.patient.name + ' with ' + appointment.doctor.name}"></option>
+            </select>
+
+            <label>Diagnosis</label>
+            <input type="text" th:field="*{diagnosis}" required>
+
+            <label>Prescription</label>
+            <input type="text" th:field="*{prescription}" required>
+
+            <label>Notes</label>
+            <textarea th:field="*{notes}"></textarea>
+
+            <button type="submit">Save Medical Record</button>
+        </form>
+
+        <p>To view records by patient, open <strong>/medical-records/patient/{patientId}</strong> in browser.</p>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Bill</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Payment</h2>
+
+        <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/billing/pay}" th:object="${paymentRequest}" method="post">
+            <label>Bill</label>
+            <select th:field="*{billId}" required>
+                <option value="">Select Bill</option>
+                <option th:each="bill : ${bills}" th:value="${bill.id}"
+                        th:text="${bill.id + ' - ' + bill.patient.name + ' : ' + bill.totalAmount}"></option>
+            </select>
+
+            <label>Amount Paid</label>
+            <input type="number" step="0.01" th:field="*{amountPaid}" required>
+
+            <label>Payment Method</label>
+            <select th:field="*{paymentMethod}" required>
+                <option value="CASH">CASH</option>
+                <option value="CARD">CARD</option>
+                <option value="UPI">UPI</option>
+            </select>
+
+            <button type="submit">Submit Payment</button>
+        </form>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/billing/payments}">View Payment History</a>
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

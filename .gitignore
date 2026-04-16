@@ -1,0 +1,52 @@
+# ===== Maven / Java build =====
+/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.iws
+*.ipr
+/out/
+
+# ===== Eclipse / STS =====
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+
+# ===== VS Code =====
+.vscode/
+
+# ===== NetBeans =====
+/nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ===== IntelliJ / Maven wrapper cache =====
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== Local secrets / overrides (keep main config committed) =====
+# Use these for local DB creds instead of committing secrets.
+application-local.properties
+application-dev.properties
+*.env
+.env
+
+# ===== Misc =====
+*.swp
+*.swo

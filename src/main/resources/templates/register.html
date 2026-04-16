@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Hospital Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container" style="max-width: 600px;">
+    <div class="card">
+        <h2>User Registration</h2>
+
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <div th:if="${!isAdmin}" class="alert-error" style="background:#f6f6f6;border:1px solid #ddd;color:#333;">
+            Note: Public registration creates a PATIENT account and the linked patient record is created automatically.
+        </div>
+
+        <form th:action="@{/register}" method="post">
+            <label>Full Name</label>
+            <input type="text" name="fullName" required>
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <div th:if="${isAdmin}">
+                <label>Role</label>
+                <select name="role">
+                    <option value="PATIENT">PATIENT</option>
+                    <option value="DOCTOR">DOCTOR</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+            </div>
+
+            <div th:unless="${isAdmin}">
+                <label>Role</label>
+                <input type="text" value="PATIENT" readonly>
+                <input type="hidden" name="role" value="PATIENT">
+            </div>
+
+            <div th:if="${isAdmin}">
+                <label>Linked Patient ID (optional)</label>
+                <input type="number" name="linkedPatientId">
+            </div>
+
+            <div th:if="${isAdmin}">
+                <label>Linked Doctor ID (optional)</label>
+                <input type="number" name="linkedDoctorId">
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p><a th:href="@{/login}">Back to Login</a></p>
+    </div>
+</div>
+</body>
+</html>

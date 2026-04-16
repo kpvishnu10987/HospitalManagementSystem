@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Medical Records for Patient ID: <span th:text="${patientId}"></span></h2>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Appointment ID</th>
+                <th>Doctor</th>
+                <th>Diagnosis</th>
+                <th>Prescription</th>
+                <th>Notes</th>
+                <th>Updated At</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="record : ${records}">
+                <td th:text="${record.id}"></td>
+                <td th:text="${record.appointment.id}"></td>
+                <td th:text="${record.doctor.name}"></td>
+                <td th:text="${record.diagnosis}"></td>
+                <td th:text="${record.prescription}"></td>
+                <td th:text="${record.notes}"></td>
+                <td th:text="${record.updatedAt}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a class="btn" th:if="${role == 'DOCTOR'}" th:href="@{/medical-records/update}">Back to Update</a>
+            <a class="btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

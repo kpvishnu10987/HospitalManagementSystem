@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hospital Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="top-nav">
+    <span>Hospital Management System</span>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Welcome, <span th:text="${fullName}">User</span></h2>
+        <p>Username: <strong th:text="${username}">user</strong></p>
+        <p>Role: <strong th:text="${role}">role</strong></p>
+
+        <div class="actions">
+            <!-- PATIENT actions -->
+            <a class="btn" th:if="${role == 'PATIENT' and linkedPatientId != null}" th:href="@{/appointments/book}">Book Appointment</a>
+            <a class="btn" th:if="${role == 'PATIENT' and linkedPatientId != null}" th:href="@{'/medical-records/patient/' + ${linkedPatientId}}">View Medical Records</a>
+            <a class="btn" th:if="${role == 'PATIENT' and linkedPatientId != null}" th:href="@{/billing/pay}">Pay Bill</a>
+
+            <p th:if="${role == 'PATIENT' and linkedPatientId == null}" style="margin-top:10px;color:#555;">
+                Your account is not linked to a Patient record. Please login as ADMIN and link/create user properly.
+            </p>
+
+            <!-- DOCTOR actions -->
+            <a class="btn" th:if="${role == 'DOCTOR' and linkedDoctorId != null}" th:href="@{/appointments/list}">View Appointments</a>
+            <a class="btn" th:if="${role == 'DOCTOR' and linkedDoctorId != null}" th:href="@{/medical-records/update}">Update Medical Record</a>
+
+            <p th:if="${role == 'DOCTOR' and linkedDoctorId == null}" style="margin-top:10px;color:#555;">
+                Your account is not linked to a Doctor record. Please login as ADMIN and link/create user properly.
+            </p>
+
+            <!-- ADMIN actions -->
+            <a class="btn" th:if="${role == 'ADMIN'}" th:href="@{/billing/generate}">Generate Bill</a>
+            <a class="btn" th:if="${role == 'ADMIN'}" th:href="@{/admin/users}">Manage Users</a>
+            <a class="btn" th:if="${role == 'ADMIN'}" th:href="@{/admin/reports}">View Reports</a>
+        </div>
+
+        <form th:action="@{/logout}" method="post" style="margin-top: 14px;">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
